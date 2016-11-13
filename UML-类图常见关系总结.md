@@ -1,5 +1,3 @@
-# UML 类图常见关系总结
-
 UML 中常见的关系类型如下：
 
 - **泛化 - Generalization**
