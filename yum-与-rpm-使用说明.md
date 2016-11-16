@@ -95,4 +95,42 @@ ftptop: /usr/bin/ftptop
 proftpd-1.2.8-1
 
 
+#yum 命令  
+**yum 命令**是基于 rpm 软件包的管理工具。
+
+**语法**
+> yum （选项）（参数）
+
+**选项**
+> -y：对安装时所有的提问都回答“yes”；  
+-v：安装时选用详细模式；  
+
+**参数**
+> install：安装 rpm 软件包  
+remove：删除指定 rpm 软件包  
+list：显示软件包的信息  
+clean：清楚 yum 过期的缓存  
+update：更新 rpm 软件包
+
+##常用实例  
+###**安装程序**
+> yum -v install mysql-server mysql mysql-devel  
+
+###**删除程序**  
+> yum -y remove mysql-libs.x86_64  
+
+###**查看程序包**
+> yum list 显示所有已经安装和可以安装的程序包  
+yum list installed | grep sql 查看是否安装了sql  
+
+###**清除yum缓存**
+> yum clean packages 清除缓存目录下的软件包  
+
+
+---
+转载整理于  
+[1]: [Linux 命令大全：rpm 命令](http://man.linuxde.net/rpm)  
+[2]: [Linux 命令大全：yum 命令](http://man.linuxde.net/yum)
+
+
 
