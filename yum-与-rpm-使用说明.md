@@ -128,7 +128,7 @@ yum list installed | grep sql 查看是否安装了sql
 
 
 ---
-转载整理于  
+转载整理自  
 [1]: [Linux 命令大全：rpm 命令](http://man.linuxde.net/rpm)  
 [2]: [Linux 命令大全：yum 命令](http://man.linuxde.net/yum)
 
