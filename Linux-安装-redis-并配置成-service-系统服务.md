@@ -12,7 +12,7 @@
 ``` C++
 # 注释 61 行 bind 127.0.0.1 允许远程登录 redis
 61 # bind 127.0.0.1
-# 修改 daemonize 为 yes，默认以后太程序方式运行
+# 修改 daemonize 为 yes，默认以后台方式运行程序
 128 daemonize yes
 # 修改生成的默认日志文件路径，work 是我的账户
 163 logfile "/home/work/logs/redis.log"
@@ -95,3 +95,6 @@ service redisd start
 # 关闭
 service redisd stop
 ```
+
+平时建议你在 window 使用 redis desktop 去查看你的 redis 数据
+[redis desktop](https://redisdesktop.com/)
