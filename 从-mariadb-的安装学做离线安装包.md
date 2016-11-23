@@ -34,7 +34,7 @@ systemctl restart mariadb # 重启 mariadb
 `mysql -u root -p` 使用mariadb  
 ![使用 mariadb](https://github.com/xuxiangwork/Sharing/blob/master/picture/user-mariadb.png)
 #配置 mariadb  
-> mysql> grant all privileges on *.* to root@'your-host'identified by 'password';  
+> mysql> grant all privileges on \*.\* to root@'your-host'identified by 'password';  
 mysql>create user 'username'@'%' identified by 'password'; # 开放出去的用户  
 
 注意上面的 `your-host` he `password` 都是你的机器地址和 MySQL 的密码，这样做的好处是保护的数据库，  
