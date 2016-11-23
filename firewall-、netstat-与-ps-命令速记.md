@@ -11,7 +11,7 @@ systemctl stop firewalld # 关闭
 **端口管理**
 > firewall-cmd --zone=public --list-ports # 查看对外开放的接口  
 sudo firewall-cmd --zone=public --add-port=9002/tcp --permanent # 永久开放9002端口  
-sudo firewall-cmd --zone=public --remove-port=9002/tcp # 移除对外开放的9002端口  
+sudo firewall-cmd --zone=public --remove-port=9002/tcp --permanent # 移除对外开放的9002端口  
 sudo firewall-cmd --reload # 重启生效修改  
 
 #netstat 命令  
