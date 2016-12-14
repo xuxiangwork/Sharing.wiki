@@ -70,6 +70,6 @@ no crontab for dmtsai
 ```
 
 ---
-参考  
-[1]: [鸟哥的私房菜](http://cn.linux.vbird.org/linux_basic/linux_basic.php)  
-[2]: [crontab 定时任务](http://linuxtools-rst.readthedocs.io/zh_CN/latest/tool/crontab.html)
+参考：  
+[鸟哥的私房菜](http://cn.linux.vbird.org/linux_basic/linux_basic.php)  
+[crontab 定时任务](http://linuxtools-rst.readthedocs.io/zh_CN/latest/tool/crontab.html)
