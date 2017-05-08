@@ -1,4 +1,4 @@
-#firewall 防火墙  
+# firewall 防火墙  
 **安装**
 > sudo -v yum install firewalld  
 
@@ -14,7 +14,7 @@ sudo firewall-cmd --zone=public --add-port=9002/tcp --permanent # 永久开放90
 sudo firewall-cmd --zone=public --remove-port=9002/tcp --permanent # 移除对外开放的9002端口  
 sudo firewall-cmd --reload # 重启生效修改  
 
-#netstat 命令  
+# netstat 命令  
 netstat 用于显示相关网络信息，一般用于查看 Linux 端口的监听情况  
 > netstat -tunlp  
 
@@ -25,6 +25,6 @@ netstat 用于显示相关网络信息，一般用于查看 Linux 端口的监�
 -l：仅列出在监听的服务状态；  
 -p：显示建立链接的程序名。  
 
-#ps 命令  
+# ps 命令  
 ps 命令是 process status 的简写，用于查看系统当前进程。  
 > ps -ef | grep xxx # 查看 XXX 进程的状态
