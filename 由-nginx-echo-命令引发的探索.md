@@ -4,9 +4,9 @@
 查找资料时，看到章亦春编写的 nginx 配置指令的执行顺序中提到的 "Nginx 的作者 Igor Sysoev 在公开场合曾不止一次地强调，Nginx 配置文件所使用的语言本质上是“声明性的”，而非“过程性的”（ procedural）"，顿时如醍醐灌顶。nginx 并不是按过程式执行的，执行的顺序并不是按 nginx.conf 的编写顺序。
 # nginx 主要执行阶段
 nginx 的实际执行是阶段的，nginx 处理请求一共可划分为 11 个阶段，其中主要的是 rewrite 、access、content 三个阶段。其中 nginx 的不同模块分属不同阶段。各模块常见命令如下：  
-rewrite ： ngx_rewrite 模块的 set、rewrite；ngx_set_misc 模块的 set_unescape_uri（可和nginx_rewrite 混合执行）；ngx_lua 模块的 set_by_lua；ngx_headers_more 模块的 more_set_input_headers (总是 rewrite 阶段末尾）；ngx_lua 模块的 rewrite_by_lua (rewrite 阶段末尾）；  
-access ： ngx_access 模块的 deny ；ngx_access 模块的 alllow（和 deny 命令一起时，谁在前就先执行谁，并跳过后者） ；ngx_lua 的 access_by_lua （access 阶段末尾）  
-content： ngx_echo 模块的 echo；ngx_lua 模块的 content_by_lua；ngx_proxy 模块的 proxy_pass；  
+**rewrite** ： ngx_rewrite 模块的 set、rewrite；ngx_set_misc 模块的 set_unescape_uri（可和nginx_rewrite 混合执行）；ngx_lua 模块的 set_by_lua；ngx_headers_more 模块的 more_set_input_headers (总是 rewrite 阶段末尾）；ngx_lua 模块的 rewrite_by_lua (rewrite 阶段末尾）；  
+**access** ： ngx_access 模块的 deny ；ngx_access 模块的 alllow（和 deny 命令一起时，谁在前就先执行谁，并跳过后者） ；ngx_lua 的 access_by_lua （access 阶段末尾）  
+**content** ： ngx_echo 模块的 echo；ngx_lua 模块的 content_by_lua；ngx_proxy 模块的 proxy_pass；  
 执行顺序主要四点：
 > 1) 执行顺序为 rewrite > access > content ；  
 >2) 同一阶段的同一模块中的不同命令间的执行顺序是按书写顺序；  
