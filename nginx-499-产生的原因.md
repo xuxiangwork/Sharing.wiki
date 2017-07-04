@@ -82,4 +82,18 @@ pm.max_spare_servers：动态方式下的最大php-fpm进程数量
 MySQL的慢查询日志是MySQL提供的一种日志记录，它用来记录在MySQL中响应时间超过阀值的语句，具体指运行时间超过long_query_time值的SQL，则会被记录到慢查询日志中。long_query_time的默认值为10，意思是运行10S以上的语句。默认情况下，Mysql数据库并不启动慢查询日志，需要我们手动来设置这个参数。具体可参考[Mysql 慢查询日志总结](http://www.cnblogs.com/kerrycode/p/5593204.html)。  
 
 4、程序处理逻辑性能不好  
-这一项需要查询程序的逻辑处理是否有过多的重复的或者冗余的过程了。:smile:
+这一项需要查询程序的逻辑处理是否有过多的重复的或者冗余的过程了。:smile:  
+# 他人给的解决方案  
+网上能查询到的解决方案基本就是在 nginx.conf 的 http 块中添加 `proxy_ignore_client_abort on;`。  
+默认的情况下该参数是关闭的。nginx 官网给的参数说明如下：  
+> Determines whether the connection with a proxied server should be closed when a client closes the connection without waiting for a response.  
+
+主要意思就是在客户端主动关闭连接后， nginx 与分发服务器的连接是否保持连接。  
+如果使用了 `proxy_ignore_client_abort on;` Nginx 会等待后端处理完(或者超时)，然后记录「后端的返回信息」到日志。所以，如果后端返回 200，就记录 200 ；如果后端放回 5XX ，那么就记录 5XX 。  
+如果超时(默认60s，可以用 proxy_read_timeout 设置)，Nginx 会主动断开连接，记录 504。  
+上述方法，个人认为仅仅是解决了 nginx 记录 499 的问题，并没有从本质上解决客户端没能拿到请求响应的问题，具体还是得从超时时间的设定和程序处理性能的提升上从根本解决问题。  
+
+---
+总结参考自  
+[1]:[Linux top 命令](http://www.cnblogs.com/peida/archive/2012/12/24/2831353.html)  
+[2]:[php-fpm 进程数优化](https://yq.aliyun.com/articles/33422)
