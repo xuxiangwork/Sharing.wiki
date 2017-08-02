@@ -1,6 +1,6 @@
 # firewall 防火墙  
 **安装**
-> sudo -v yum install firewalld  
+> sudo yum -v install firewalld  
 
 **启用管理**
 > systemctl enable firewalld # 开机启动  
