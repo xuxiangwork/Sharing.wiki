@@ -164,3 +164,4 @@ ssl = off                       # 如果不希望开放 8443 的 ssl 访问可�
 ![export-serf](https://github.com/xuxiangwork/Sharing/blob/master/picture/Kong%20Install/export-serf.png)  
 至此，再次启动 kong  
 ![kong-start](https://github.com/xuxiangwork/Sharing/blob/master/picture/Kong%20Install/kong-start.png)  
+如果启动过程中，碰到提示 **FATAL: Ident authentication failed for user "kong"** 的问题，请确认在配置 postgresql 的认证文件时，采用了 password 或者 trust 连接方式。
