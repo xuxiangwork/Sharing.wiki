@@ -164,4 +164,13 @@ ssl = off                       # 如果不希望开放 8443 的 ssl 访问可�
 ![export-serf](https://github.com/xuxiangwork/Sharing/blob/master/picture/Kong%20Install/export-serf.png)  
 至此，再次启动 kong  
 ![kong-start](https://github.com/xuxiangwork/Sharing/blob/master/picture/Kong%20Install/kong-start.png)  
-如果启动过程中，碰到提示 **FATAL: Ident authentication failed for user "kong"** 的问题，请确认在配置 postgresql 的认证文件时，采用了 password 或者 trust 连接方式。
+如果启动过程中，碰到提示 **FATAL: Ident authentication failed for user "kong"** 的问题，请确认在配置 postgresql 的认证文件时，采用了 password 或者 trust 连接方式。  
+
+---
+转载整理自  
+[1]: [centos 6.5 安装kong](http://www.infocool.net/kb/WWW/201707/388221.html)  
+[2]: [psql 认证失败](http://blog.csdn.net/sanbingyutuoniao123/article/details/52209653)  
+[3]: [kong 安装配置](http://blog.100dos.com/2016/07/25/the-installation-and-configuration-of-kong/)  
+[4]: [postgresql 9.5 安装](http://www.jianshu.com/p/24207d55a122)  
+[5]: [kong rpm 安装错误](https://github.com/Mashape/kong/issues/1893)  
+[6]: [kong 启动错误](https://github.com/Mashape/kong/issues/2217)
