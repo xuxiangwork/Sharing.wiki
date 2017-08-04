@@ -92,7 +92,7 @@ grant all privileges on database kong to kong;
 认证权限配置文件为 `/var/lib/pgsql/9.5/data/pg_hba.conf`  
 常见的四种身份验证为：  
 > **trust**：凡是连接到服务器的，都是可信任的。只需要提供psql用户名，可以没有对应的操作系统同名用户；  
-> **password** 和 md5：对于外部访问，需要提供 psql 用户名和密码。对于本地连接，提供 psql 用户名密码之外，还需要有操作系统访问权。（用操作系统同名用户验证）password 和 md5 的区别就是外部访问时传输的密码是否用 md5 加密；  
+> **password** 和 **md5**：对于外部访问，需要提供 psql 用户名和密码。对于本地连接，提供 psql 用户名密码之外，还需要有操作系统访问权。（用操作系统同名用户验证）password 和 md5 的区别就是外部访问时传输的密码是否用 md5 加密；  
 > **ident**：对于外部访问，从 ident 服务器获得客户端操作系统用户名，然后把操作系统作为数据库用户名进行登录对于本地连接，实际上使用了peer；  
 > **peer**：通过客户端操作系统内核来获取当前系统登录的用户名，并作为psql用户名进行登录。  
 
@@ -114,4 +114,53 @@ pgsql 默认只能通过本地访问，需要开启远程访问。
 
 listen_addresses = '*' 			# what IP address(es) to listen on;
 ```  
-执行 `sudo systemctl restart postgresql-9.5.service` 重启 postgresql。
+执行 `sudo systemctl restart postgresql-9.5.service` 重启 postgresql。  
+
+# kong 安装  
+在 kong 安装这一块，费了很大神，参照官方的安装方法[https://getkong.org/install/centos/](kong install)最初始终不成功，提示 `Error unpacking rpm package kong-0.10.3-1.noarch`。最后不得已在 kong 发布的版本库[kong releases](https://github.com/Mashape/kong/releases)中选择了 kong-0.10.2.el7.noarch.rpm 进行安装。  
+但后来更换机器的情况下得以正常安装官网步骤安装。  
+```C
+sudo yum install epel-release
+sudo yum install kong-0.10.3.*.noarch.rpm --nogpgcheck
+```  
+如果出现如下信息表示安装成功：  
+![kong-install](https://github.com/xuxiangwork/Sharing/blob/master/picture/Kong%20Install/kong-install.png)  
+
+下面修改 kong 的配置文件，默认配置文件位于 `/etc/kong/kong.conf.default` 
+```C
+sudo cp /etc/kong/kong.conf.default /etc/kong/kong.conf
+```  
+将之前安装配置好的 postgresql 信息填入 kong 配置文件中：  
+`sudo vi /etc/kong/kong.conf`  
+```C
+#------------------------------------------------------------------------------
+# DATASTORE
+#------------------------------------------------------------------------------
+
+# Kong will store all of its data (such as APIs, consumers and plugins) in
+# either Cassandra or PostgreSQL.
+#
+# All Kong nodes belonging to the same cluster must connect themselves to the
+# same database.
+
+database = postgres    	         # Determines which of PostgreSQL or Cassandra
+                                 # this node will use as its datastore.
+                                 # Accepted values are `postgres` and
+                                 # `cassandra`.
+
+pg_host = 127.0.0.1             # The PostgreSQL host to connect to.
+pg_port = 5432                  # The port to connect to.
+pg_user = kong                  # The username to authenticate if required.
+pg_password = 123456            # The password to authenticate if required.
+pg_database = kong              # The database name to connect to.
+
+ssl = off                       # 如果不希望开放 8443 的 ssl 访问可关闭
+```  
+默认情况下，kong 并没有添加到 $PATH 环境变量中，所以直接 kong start 并不能生效，利用 `whereis kong` 查看 kong 的命令路径：
+![whereis-kong](https://github.com/xuxiangwork/Sharing/blob/master/picture/Kong%20Install/which-kong.png)  
+执行 `/usr/local/bin/kong start` 启动空，此时报如下问题：  
+![start-fail](https://github.com/xuxiangwork/Sharing/blob/master/picture/Kong%20Install/start-fail.png)  
+通过命令 `export KONG_SERF_PATH="/usr/local/bin/serf"` 经 serf 暴露给 kong 以顺利启动。  
+![export-serf](https://github.com/xuxiangwork/Sharing/blob/master/picture/Kong%20Install/export-serf.png)  
+至此，再次启动 kong  
+![kong-start](https://github.com/xuxiangwork/Sharing/blob/master/picture/Kong%20Install/kong-start.png)  
