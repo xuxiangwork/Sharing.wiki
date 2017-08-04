@@ -58,21 +58,28 @@ sudo passwd postgres
 ```
 // 新建 linux kong 用户 
 sudo adduser kong
+
 // 使用管理员账号登录 psql 创建用户和数据库
 // 切换 postgres 用户
 // 切换 postgres 用户后，提示符变成 `-bash-4.2$` 
 su postgres
+
 // 进入 psql 控制台
 psql
+
 // 此时会进入到控制台（系统提示符变为'postgres=#'）
 // 先为管理员用户postgres修改密码
 \password postgres
+
 // 建立新的数据库用户（和之前建立的系统用户要重名）
 create user kong with password '123456';
+
 // 为新用户建立数据库
 create database kong owner kong;
+
 // 把新建的数据库权限赋予 kong
 grant all privileges on database kong to kong;
+
 // 退出控制台
 \q
 ```  
@@ -84,10 +91,11 @@ grant all privileges on database kong to kong;
 
 认证权限配置文件为 `/var/lib/pgsql/9.5/data/pg_hba.conf`  
 常见的四种身份验证为：  
-> trst：凡是连接到服务器的，都是可信任的。只需要提供psql用户名，可以没有对应的操作系统同名用户；  
-> password 和 md5：对于外部访问，需要提供 psql 用户名和密码。对于本地连接，提供 psql 用户名密码之外，还需要有操作系统访问权。（用操作系统同名用户验证）password 和 md5 的区别就是外部访问时传输的密码是否用 md5 加密；  
-> ident：对于外部访问，从 ident 服务器获得客户端操作系统用户名，然后把操作系统作为数据库用户名进行登录对于本地连接，实际上使用了peer；  
-> peer：通过客户端操作系统内核来获取当前系统登录的用户名，并作为psql用户名进行登录。  
+> **trust**：凡是连接到服务器的，都是可信任的。只需要提供psql用户名，可以没有对应的操作系统同名用户；  
+> **password** 和 md5：对于外部访问，需要提供 psql 用户名和密码。对于本地连接，提供 psql 用户名密码之外，还需要有操作系统访问权。（用操作系统同名用户验证）password 和 md5 的区别就是外部访问时传输的密码是否用 md5 加密；  
+> **ident**：对于外部访问，从 ident 服务器获得客户端操作系统用户名，然后把操作系统作为数据库用户名进行登录对于本地连接，实际上使用了peer；  
+> **peer**：通过客户端操作系统内核来获取当前系统登录的用户名，并作为psql用户名进行登录。  
+
 psql 用户必须有同名的操作系统用户名。并且必须以与 psql 同名用户登录 linux 才可以登录 psql 。想用其他用户（例如 root ）登录 psql，修改本地认证方式为 trust 或者 password 即可。  
 ```C
 # IPv4 local connections:
