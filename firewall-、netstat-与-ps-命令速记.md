@@ -13,6 +13,9 @@ systemctl stop firewalld # 关闭
 sudo firewall-cmd --zone=public --add-port=9002/tcp --permanent # 永久开放9002端口  
 sudo firewall-cmd --zone=public --remove-port=9002/tcp --permanent # 移除对外开放的9002端口  
 sudo firewall-cmd --reload # 重启生效修改  
+sudo firewall-cmd --zone=public --list-all # 查看所有策略  
+sudo firewall-cmd --permanent --add-rich-rule="rule family="ipv4" source address="192.168.142.166" port protocol="tcp" port="5432" accept" # 允许 192.168.142.166 访问 5432 端口  
+sudo firewall-cmd --permanent --remove-rich-rule="rule family="ipv4" source address="192.168.142.166" port protocol="tcp" port="11300" accept"
 
 # netstat 命令  
 netstat 用于显示相关网络信息，一般用于查看 Linux 端口的监听情况  
