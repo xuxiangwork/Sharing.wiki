@@ -62,4 +62,21 @@ REPOSITORY          TAG                 IMAGE ID            CREATED             
 kong                latest              604ef970973d        3 days ago          313MB
 postgres            9.4                 8b895ad85dc5        5 days ago          263MB
 hello-world         latest              05a3bd381fc2        5 days ago          1.84kB
-```
+```  
+
+# 6、不采用 -- link 通信
+```C
+docker run -d --name kong\
+ -e "KONG_DATABASE=postgres" \
+ -e "KONG_PG_HOST=192.168.200.11" \
+ -e "KONG_PROXY_ACCESS_LOG=/dev/stdout" \
+ -e "KONG_ADMIN_ACCESS_LOG=/dev/stdout" \
+ -e "KONG_PROXY_ERROR_LOG=/dev/stderr" \
+ -e "KONG_ADMIN_ERROR_LOG=/dev/stderr" \
+ -p 8888:8000 \
+ -p 8445:8443 \
+ -p 8889:8001 \
+ -p 8446:8444 \
+ kong:latest
+```  
+这样能够起到将数据库进行分离，进行冷热备，达到 kong 集群公用一个数据库的效果。
