@@ -257,3 +257,6 @@ scala> leftAntiRes2.show()
 |  3|babaozhou|
 +---+---------+
 ```
+---
+转载整理自  
+[1]: [spark2.x: dataframe 的 join 方法详解](https://tellyouwhat.cn/p/spark2.x-dataframe-join-explained/#toc-heading-14)  
